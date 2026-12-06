@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+key.txt
+*.key
+encrypted.bin
+restored.txt

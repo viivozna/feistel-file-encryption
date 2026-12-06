@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Демонстрація навчального блокового шифру на основі мережі Фейстеля"
+    />
+    <title>Шифр Фейстеля — курсова робота</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <span class="course"
+          >ПРИКЛАДНА КРИПТОГРАФІЯ <span class="slash">/</span> ВАРІАНТ 01</span
+        >
+        <span class="local"><span class="dot"></span> Локальна програма</span>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <div class="eyebrow">НАВЧАЛЬНИЙ БЛОКОВИЙ ШИФР</div>
+        <h1 id="title">Шифр Фейстеля<span class="title-dot">.</span></h1>
+        <p>Зашифруйте файл і відновіть його за тим самим ключем.</p>
+        <div class="specs">
+          <span>Блок 128 біт</span><span>Ключ 256 біт</span
+          ><span>16 раундів</span><span>Режим CBC</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="card input-card" aria-labelledby="input-title">
+          <div class="card-heading">
+            <h2 id="input-title">Вхідні дані</h2>
+            <span class="small-tag">01 — 02</span>
+          </div>
+
+          <div class="field">
+            <div class="field-heading">
+              <label for="file"
+                ><span class="step">01</span> Оберіть файл</label
+              >
+            </div>
+            <div class="file-box">
+              <span class="file-icon" aria-hidden="true">↥</span>
+              <input id="file" type="file" aria-describedby="file-info" />
+              <p id="file-info">Будь-який тип файлу · до 5 МіБ</p>
+            </div>
+          </div>
+
+          <div class="field key-field">
+            <div class="field-heading">
+              <label for="key"
+                ><span class="step">02</span> Секретний ключ</label
+              ><button id="generate" class="text-button" type="button">
+                Створити ключ ↗
+              </button>
+            </div>
+            <textarea
+              id="key"
+              rows="2"
+              maxlength="64"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Створіть ключ або завантажте з файлу"
+              aria-describedby="key-hint"
+            ></textarea>
+            <div class="key-meta">
+              <span id="key-hint">64 символи: 0–9 та a–f</span
+              ><span id="key-count">0 / 64</span>
+            </div>
+            <div class="key-tools">
+              <label class="small-button" for="key-file"
+                >Завантажити ключ<input
+                  id="key-file"
+                  type="file"
+                  accept=".txt,text/plain"
+                  class="visually-hidden" /></label
+              ><button
+                id="save-key"
+                class="small-button"
+                type="button"
+                disabled
+              >
+                Зберегти ключ
+              </button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="encrypt" class="button primary" type="button" disabled>
+              Зашифрувати <span aria-hidden="true">→</span></button
+            ><button
+              id="decrypt"
+              class="button secondary"
+              type="button"
+              disabled
+            >
+              Розшифрувати
+            </button>
+          </div>
+          <p class="help">
+            Для розшифрування використайте ключ, яким зашифровано файл.
+          </p>
+        </section>
+
+        <section class="card result-card" aria-labelledby="result-title">
+          <div class="card-heading">
+            <h2 id="result-title">Результат</h2>
+            <span id="status-badge" class="badge">Очікування</span>
+          </div>
+          <div id="empty-result" class="empty-result">
+            <div class="empty-symbol" aria-hidden="true">⇄</div>
+            <h3>Завантаження файлу</h3>
+            <p>
+              Оберіть файл, додайте ключ<br />і запустіть потрібну операцію.
+            </p>
+          </div>
+          <div id="result" hidden>
+            <div class="result-mark" aria-hidden="true">✓</div>
+            <h3 id="result-name"></h3>
+            <dl class="metrics">
+              <div>
+                <dt>До оброблення</dt>
+                <dd id="input-size"></dd>
+              </div>
+              <div>
+                <dt>Після оброблення</dt>
+                <dd id="output-size"></dd>
+              </div>
+            </dl>
+            <p class="hex-label">ПЕРШІ 32 БАЙТИ РЕЗУЛЬТАТУ · HEX</p>
+            <pre id="hex-preview"></pre>
+            <a id="download" class="button primary download"
+              >Завантажити результат <span aria-hidden="true">↓</span></a
+            >
+            <button id="reuse" class="text-button reuse" type="button">
+              Використати результат як вхідний файл →
+            </button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite">
+            Готово до роботи.
+          </p>
+        </section>
+      </div>
+
+      <footer>
+        <span>Курсова робота · Варіант 1</span
+        ><span>Файли обробляються на цьому комп’ютері.</span>
+      </footer>
+    </main>
+  </body>
+</html>
